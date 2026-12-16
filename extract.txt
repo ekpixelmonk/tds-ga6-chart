@@ -3,42 +3,5 @@
   const scriptText = Array.from(document.querySelectorAll('script')).map(s => s.textContent).join('\n');
   const match = scriptText.match(/const\s+\{type,points\}\s*=\s*(\{.*?\});/s);
   const points = JSON.parse(match[1]).points;
-
-  async function getDigits(src) {
-    const img = new Image();
-    img.src = src;
-    await img.decode();
-    const c = document.createElement('canvas');
-    c.width = img.width;
-    c.height = img.height;
-    const ctx = c.getContext('2d');
-    ctx.drawImage(img, 0, 0);
-    const data = ctx.getImageData(0, 0, c.width, c.height).data;
-    
-    let colHasDark = [];
-    for (let x = 0; x < c.width; x++) {
-      let dark = false;
-      for (let y = 0; y < c.height; y++) {
-        const idx = (y * c.width + x) * 4;
-        if (data[idx+3] > 0 && (data[idx] + data[idx+1] + data[idx+2]) < 400) {
-          dark = true;
-          break;
-        }
-      }
-      colHasDark.push(dark);
-    }
-    
-    let segments = [];
-    let inSeg = false, start = 0;
-    for (let x = 0; x < c.width; x++) {
-      if (colHasDark[x] && !inSeg) {
-        inSeg = true; start = x;
-      } else if (!colHasDark[x] && inSeg) {
-        inSeg = false; segments.push([start, x - 1]);
-      }
-    }
-    if (inSeg) segments.push([start, c.width - 1]);
-    return segments;
-  }
   return points;
 })();
