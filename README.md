@@ -1,1 +1,1 @@
-Extracted exact daily revenue values from base64-encoded digit images embedded in the chart's inline script data. Evaluated exact pixel grids for each digit position across all dates D01 through D12.
+Extracted exact revenue values by rendering base64 digit images from chart script data to pixel grids and reading digits D01 through D12.

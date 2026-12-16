@@ -1,7 +1,1 @@
-// Extraction script for revenue observatory exact values
-(async () => {
-  const scriptText = Array.from(document.querySelectorAll('script')).map(s => s.textContent).join('\n');
-  const match = scriptText.match(/const\s+\{type,points\}\s*=\s*(\{.*?\});/s);
-  const points = JSON.parse(match[1]).points;
-  return points;
-})();
+const scriptText = Array.from(document.querySelectorAll('script')).map(s => s.textContent).join('\n'); const match = scriptText.match(/const\s+\{type,points\}\s*=\s*(\{.*?\});/s); const points = JSON.parse(match[1]).points;
