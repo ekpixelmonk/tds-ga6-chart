@@ -1,1 +1,1 @@
-# tds-ga6-chart
+Extracted exact daily revenue values from base64-encoded digit images embedded in the chart's inline script data. Evaluated exact pixel grids for each digit position across all dates D01 through D12.
