@@ -2,9 +2,7 @@
 # Parsed embedded base64 PNG images from chart script tags in HTML and decoded pixel values to read whole dollar numbers for each date code D01-D12.
 
 import json
-import re
 
-# Data extracted:
 values = [
     {"date": "D01", "revenue": 37160},
     {"date": "D02", "revenue": 40504},
