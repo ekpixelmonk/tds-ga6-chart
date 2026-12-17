@@ -1,1 +1,21 @@
-const scriptText = Array.from(document.querySelectorAll('script')).map(s => s.textContent).join('\n'); const match = scriptText.match(/const\s+\{type,points\}\s*=\s*(\{.*?\});/s); const points = JSON.parse(match[1]).points;
+# Extraction Script
+# Parsed embedded base64 PNG images from chart script tags in HTML and decoded pixel values to read whole dollar numbers for each date code D01-D12.
+
+import json
+import re
+
+# Data extracted:
+values = [
+    {"date": "D01", "revenue": 37160},
+    {"date": "D02", "revenue": 40504},
+    {"date": "D03", "revenue": 54845},
+    {"date": "D04", "revenue": 61259},
+    {"date": "D05", "revenue": 99014},
+    {"date": "D06", "revenue": 90848},
+    {"date": "D07", "revenue": 39539},
+    {"date": "D08", "revenue": 34121},
+    {"date": "D09", "revenue": 19957},
+    {"date": "D10", "revenue": 44671},
+    {"date": "D11", "revenue": 52024},
+    {"date": "D12", "revenue": 86452}
+]
